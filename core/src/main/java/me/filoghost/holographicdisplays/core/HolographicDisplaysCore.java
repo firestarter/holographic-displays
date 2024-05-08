@@ -9,8 +9,6 @@ import com.gmail.filoghost.holographicdisplays.api.internal.HologramsAPIProvider
 import me.filoghost.fcommons.FCommonsPlugin.PluginEnableException;
 import me.filoghost.fcommons.logging.ErrorCollector;
 import me.filoghost.holographicdisplays.api.internal.HolographicDisplaysAPIProvider;
-import me.filoghost.holographicdisplays.core.NMSVersion.OutdatedVersionException;
-import me.filoghost.holographicdisplays.core.NMSVersion.UnknownVersionException;
 import me.filoghost.holographicdisplays.core.api.current.APIHologramManager;
 import me.filoghost.holographicdisplays.core.api.current.DefaultHolographicDisplaysAPIProvider;
 import me.filoghost.holographicdisplays.core.api.v2.V2HologramManager;
@@ -39,11 +37,7 @@ public class HolographicDisplaysCore {
 
     public void enable(Plugin plugin, ErrorCollector errorCollector) throws PluginEnableException {
         try {
-            nmsManager = NMSVersion.getCurrent().createNMSManager(errorCollector);
-        } catch (UnknownVersionException e) {
-            throw new PluginEnableException("Holographic Displays only supports Spigot from 1.8 to 1.20.");
-        } catch (OutdatedVersionException e) {
-            throw new PluginEnableException("Holographic Displays only supports " + e.getMinimumSupportedVersion() + " and above.");
+            nmsManager = new me.filoghost.holographicdisplays.nms.impl.VersionNMSManager(errorCollector);
         } catch (Throwable t) {
             throw new PluginEnableException(t, "Couldn't initialize the NMS manager.");
         }
