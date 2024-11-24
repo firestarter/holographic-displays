@@ -7,8 +7,8 @@ package me.filoghost.holographicdisplays.nms.impl;
 
 import me.filoghost.fcommons.Strings;
 import net.minecraft.network.chat.Component;
-import org.bukkit.craftbukkit.v1_20_R4.inventory.CraftItemStack;
-import org.bukkit.craftbukkit.v1_20_R4.util.CraftChatMessage;
+import org.bukkit.craftbukkit.v1_21_R2.inventory.CraftItemStack;
+import org.bukkit.craftbukkit.v1_21_R2.util.CraftChatMessage;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
