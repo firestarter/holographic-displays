@@ -115,6 +115,7 @@
                         </manifest>
                         <manifestEntries>
                             <Implementation-Version>${pluginVersion}</Implementation-Version>
+                            <paperweight-mappings-namespace>mojang</paperweight-mappings-namespace>
                         </manifestEntries>
                     </archive>
                 </configuration>

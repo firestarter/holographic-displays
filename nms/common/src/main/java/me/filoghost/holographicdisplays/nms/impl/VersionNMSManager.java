@@ -23,7 +23,7 @@ import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
 import net.minecraft.network.Connection;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.world.entity.Entity;
-import org.bukkit.craftbukkit.v1_21_R2.entity.CraftPlayer;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -31,9 +31,8 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class VersionNMSManager implements NMSManager {
-
-    private static final ReflectField<AtomicInteger> ENTITY_ID_COUNTER_FIELD = ReflectField.lookup(AtomicInteger.class, Entity.class, "c");
-    private static final ReflectField<Connection> NETWORK_MANAGER_FIELD = ReflectField.lookup(Connection.class, ServerCommonPacketListenerImpl.class, "e");
+    private static final ReflectField<AtomicInteger> ENTITY_ID_COUNTER_FIELD = ReflectField.lookup(AtomicInteger.class, Entity.class, "ENTITY_COUNTER");
+    private static final ReflectField<Connection> NETWORK_MANAGER_FIELD = ReflectField.lookup(Connection.class, ServerCommonPacketListenerImpl.class, "connection");
     private final Supplier<Integer> entityIDGenerator;
 
     public VersionNMSManager(ErrorCollector errorCollector) {

@@ -12,7 +12,6 @@ import net.minecraft.server.MinecraftServer;
 import java.util.UUID;
 
 class PacketByteBuffer {
-
     private static final ThreadLocal<PacketByteBuffer> LOCAL_INSTANCE = ThreadLocal.withInitial(PacketByteBuffer::new);
     private final RegistryFriendlyByteBuf buffer;
 
@@ -23,7 +22,7 @@ class PacketByteBuffer {
     }
 
     private PacketByteBuffer() {
-        this.buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), MinecraftServer.getDefaultRegistryAccess());
+        this.buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), MinecraftServer.getServer().registryAccess());
     }
 
     void writeBoolean(boolean flag) {

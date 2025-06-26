@@ -7,7 +7,7 @@ package me.filoghost.holographicdisplays.nms.impl;
 
 import me.filoghost.holographicdisplays.nms.common.PacketGroup;
 import net.minecraft.network.protocol.Packet;
-import org.bukkit.craftbukkit.v1_21_R2.entity.CraftPlayer;
+import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
 abstract class VersionNMSPacket implements PacketGroup {
