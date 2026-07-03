@@ -9,7 +9,7 @@ import me.filoghost.holographicdisplays.common.PositionCoordinates;
 import me.filoghost.holographicdisplays.nms.common.EntityID;
 import me.filoghost.holographicdisplays.nms.common.PacketGroup;
 import me.filoghost.holographicdisplays.nms.common.entity.ClickableNMSPacketEntity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 class VersionClickableNMSPacketEntity implements ClickableNMSPacketEntity {
 
@@ -27,7 +27,7 @@ class VersionClickableNMSPacketEntity implements ClickableNMSPacketEntity {
     @Override
     public PacketGroup newSpawnPackets(PositionCoordinates position) {
         return PacketGroup.of(
-                new EntitySpawnNMSPacket(slimeID, EntityType.SLIME, position, SLIME_Y_OFFSET),
+                new EntitySpawnNMSPacket(slimeID, EntityTypes.SLIME, position, SLIME_Y_OFFSET),
                 EntityMetadataNMSPacket.builder(slimeID)
                         .setInvisible()
                         .setSlimeSmall() // Required for a correct client-side collision box

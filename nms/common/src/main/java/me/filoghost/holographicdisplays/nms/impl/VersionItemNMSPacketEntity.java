@@ -9,7 +9,7 @@ import me.filoghost.holographicdisplays.common.PositionCoordinates;
 import me.filoghost.holographicdisplays.nms.common.EntityID;
 import me.filoghost.holographicdisplays.nms.common.PacketGroup;
 import me.filoghost.holographicdisplays.nms.common.entity.ItemNMSPacketEntity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import org.bukkit.inventory.ItemStack;
 
 class VersionItemNMSPacketEntity implements ItemNMSPacketEntity {
@@ -25,11 +25,11 @@ class VersionItemNMSPacketEntity implements ItemNMSPacketEntity {
     @Override
     public PacketGroup newSpawnPackets(PositionCoordinates position, ItemStack itemStack) {
         return PacketGroup.of(
-                new EntitySpawnNMSPacket(vehicleID, EntityType.ARMOR_STAND, position, ITEM_Y_OFFSET),
+                new EntitySpawnNMSPacket(vehicleID, EntityTypes.ARMOR_STAND, position, ITEM_Y_OFFSET),
                 EntityMetadataNMSPacket.builder(vehicleID)
                         .setArmorStandMarker()
                         .build(),
-                new EntitySpawnNMSPacket(itemID, EntityType.ITEM, position, ITEM_Y_OFFSET),
+                new EntitySpawnNMSPacket(itemID, EntityTypes.ITEM, position, ITEM_Y_OFFSET),
                 EntityMetadataNMSPacket.builder(itemID)
                         .setItemStack(itemStack)
                         .build(),

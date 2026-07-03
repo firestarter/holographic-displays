@@ -37,7 +37,7 @@ public class HolographicDisplaysCore {
 
     public void enable(Plugin plugin, ErrorCollector errorCollector) throws PluginEnableException {
         try {
-            nmsManager = new me.filoghost.holographicdisplays.nms.impl.VersionNMSManager(errorCollector);
+            nmsManager = new me.filoghost.holographicdisplays.nms.impl.VersionNMSManager();
         } catch (Throwable t) {
             throw new PluginEnableException(t, "Couldn't initialize the NMS manager.");
         }

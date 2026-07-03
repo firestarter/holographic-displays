@@ -32,7 +32,7 @@ public class TextLineTracker extends ClickableLineTracker<TextLineViewer> {
             ActivePlaceholderTracker placeholderTracker) {
         super(line, nmsManager, lineClickListener);
         this.line = line;
-        this.textEntity = nmsManager.newTextPacketEntity();
+        this.textEntity = nmsManager.newTextPacketEntity(line.getWorldIfLoaded());
         this.displayText = new DisplayText(placeholderTracker);
     }
 

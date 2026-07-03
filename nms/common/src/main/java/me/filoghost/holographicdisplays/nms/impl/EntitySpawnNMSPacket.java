@@ -10,6 +10,7 @@ import me.filoghost.holographicdisplays.nms.common.EntityID;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.phys.Vec3;
 
 class EntitySpawnNMSPacket extends VersionNMSPacket {
@@ -26,7 +27,7 @@ class EntitySpawnNMSPacket extends VersionNMSPacket {
                 0,
                 0,
                 entityType,
-                entityType == EntityType.ITEM ? 1 : 0, // Velocity is present and zero (otherwise by default a random velocity is applied)
+                entityType == EntityTypes.ITEM ? 1 : 0, // Velocity is present and zero (otherwise by default a random velocity is applied)
                 Vec3.ZERO,
                 0
         );

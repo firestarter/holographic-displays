@@ -9,11 +9,9 @@ import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelPipeline;
 import io.netty.channel.EventLoop;
-import me.filoghost.fcommons.logging.ErrorCollector;
 import me.filoghost.fcommons.logging.Log;
 import me.filoghost.fcommons.reflection.ReflectField;
 import me.filoghost.holographicdisplays.nms.common.EntityID;
-import me.filoghost.holographicdisplays.nms.common.FallbackEntityIDGenerator;
 import me.filoghost.holographicdisplays.nms.common.NMSErrors;
 import me.filoghost.holographicdisplays.nms.common.NMSManager;
 import me.filoghost.holographicdisplays.nms.common.PacketListener;
@@ -22,53 +20,38 @@ import me.filoghost.holographicdisplays.nms.common.entity.ItemNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
 import net.minecraft.network.Connection;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
-import net.minecraft.world.entity.Entity;
+import org.bukkit.World;
+import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 public class VersionNMSManager implements NMSManager {
-    private static final ReflectField<AtomicInteger> ENTITY_ID_COUNTER_FIELD = ReflectField.lookup(AtomicInteger.class, Entity.class, "ENTITY_COUNTER");
     private static final ReflectField<Connection> NETWORK_MANAGER_FIELD = ReflectField.lookup(Connection.class, ServerCommonPacketListenerImpl.class, "connection");
-    private final Supplier<Integer> entityIDGenerator;
 
-    public VersionNMSManager(ErrorCollector errorCollector) {
-        this.entityIDGenerator = getEntityIDGenerator(errorCollector);
-
+    public VersionNMSManager() {
         // Force initialization of class to eventually throw exceptions early
         DataWatcherKey.ENTITY_STATUS.getIndex();
     }
 
-    private Supplier<Integer> getEntityIDGenerator(ErrorCollector errorCollector) {
-        try {
-            AtomicInteger nmsEntityIDCounter = ENTITY_ID_COUNTER_FIELD.getStatic();
-            return nmsEntityIDCounter::incrementAndGet;
-        } catch (ReflectiveOperationException e) {
-            errorCollector.add(e, NMSErrors.EXCEPTION_GETTING_ENTITY_ID_GENERATOR);
-            return new FallbackEntityIDGenerator();
-        }
-    }
-
-    private EntityID newEntityID() {
-        return new EntityID(entityIDGenerator);
+    private EntityID newEntityID(World world) {
+        return new EntityID(() -> ((CraftWorld) world).getHandle().getNextEntityId());
     }
 
     @Override
-    public TextNMSPacketEntity newTextPacketEntity() {
-        return new VersionTextNMSPacketEntity(newEntityID());
+    public TextNMSPacketEntity newTextPacketEntity(World world) {
+        return new VersionTextNMSPacketEntity(newEntityID(world));
     }
 
     @Override
-    public ItemNMSPacketEntity newItemPacketEntity() {
-        return new VersionItemNMSPacketEntity(newEntityID(), newEntityID());
+    public ItemNMSPacketEntity newItemPacketEntity(World world) {
+        return new VersionItemNMSPacketEntity(newEntityID(world), newEntityID(world));
     }
 
     @Override
-    public ClickableNMSPacketEntity newClickablePacketEntity() {
-        return new VersionClickableNMSPacketEntity(newEntityID());
+    public ClickableNMSPacketEntity newClickablePacketEntity(World world) {
+        return new VersionClickableNMSPacketEntity(newEntityID(world));
     }
 
     @Override

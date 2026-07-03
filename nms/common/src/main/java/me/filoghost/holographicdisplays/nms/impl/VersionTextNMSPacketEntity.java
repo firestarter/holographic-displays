@@ -10,7 +10,7 @@ import me.filoghost.holographicdisplays.nms.common.EntityID;
 import me.filoghost.holographicdisplays.nms.common.IndividualTextPacketGroup;
 import me.filoghost.holographicdisplays.nms.common.PacketGroup;
 import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 class VersionTextNMSPacketEntity implements TextNMSPacketEntity {
 
@@ -23,7 +23,7 @@ class VersionTextNMSPacketEntity implements TextNMSPacketEntity {
     @Override
     public PacketGroup newSpawnPackets(PositionCoordinates position, String text) {
         return PacketGroup.of(
-                new EntitySpawnNMSPacket(armorStandID, EntityType.ARMOR_STAND, position, ARMOR_STAND_Y_OFFSET),
+                new EntitySpawnNMSPacket(armorStandID, EntityTypes.ARMOR_STAND, position, ARMOR_STAND_Y_OFFSET),
                 EntityMetadataNMSPacket.builder(armorStandID)
                         .setArmorStandMarker()
                         .setCustomName(text)
@@ -34,7 +34,7 @@ class VersionTextNMSPacketEntity implements TextNMSPacketEntity {
     @Override
     public IndividualTextPacketGroup newSpawnPackets(PositionCoordinates position) {
         return IndividualTextPacketGroup.of(
-                new EntitySpawnNMSPacket(armorStandID, EntityType.ARMOR_STAND, position, ARMOR_STAND_Y_OFFSET),
+                new EntitySpawnNMSPacket(armorStandID, EntityTypes.ARMOR_STAND, position, ARMOR_STAND_Y_OFFSET),
                 (String text) -> EntityMetadataNMSPacket.builder(armorStandID)
                         .setArmorStandMarker()
                         .setCustomName(text)

@@ -36,7 +36,7 @@ public class ItemLineTracker extends ClickableLineTracker<Viewer> {
             LineClickListener lineClickListener) {
         super(line, nmsManager, lineClickListener);
         this.line = line;
-        this.itemEntity = nmsManager.newItemPacketEntity();
+        this.itemEntity = nmsManager.newItemPacketEntity(line.getWorldIfLoaded());
     }
 
     @Override

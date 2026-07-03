@@ -10,22 +10,23 @@ import me.filoghost.holographicdisplays.nms.common.PacketListener;
 import me.filoghost.holographicdisplays.nms.common.entity.ClickableNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.ItemNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 public class TestNMSManager implements NMSManager {
 
     @Override
-    public TextNMSPacketEntity newTextPacketEntity() {
+    public TextNMSPacketEntity newTextPacketEntity(World world) {
         return null;
     }
 
     @Override
-    public ItemNMSPacketEntity newItemPacketEntity() {
+    public ItemNMSPacketEntity newItemPacketEntity(World world) {
         return null;
     }
 
     @Override
-    public ClickableNMSPacketEntity newClickablePacketEntity() {
+    public ClickableNMSPacketEntity newClickablePacketEntity(World world) {
         return null;
     }
 

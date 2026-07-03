@@ -24,7 +24,7 @@ public abstract class ClickableLineTracker<T extends Viewer> extends LineTracker
     private boolean spawnClickableEntityChanged;
 
     public ClickableLineTracker(BaseClickableHologramLine line, NMSManager nmsManager, LineClickListener lineClickListener) {
-        this.clickableEntity = nmsManager.newClickablePacketEntity();
+        this.clickableEntity = nmsManager.newClickablePacketEntity(line.getWorldIfLoaded());
         this.positionOffsetY = (line.getHeight() - ClickableNMSPacketEntity.SLIME_HEIGHT) / 2;
         this.lineClickListener = lineClickListener;
     }

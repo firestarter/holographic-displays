@@ -8,15 +8,16 @@ package me.filoghost.holographicdisplays.nms.common;
 import me.filoghost.holographicdisplays.nms.common.entity.ClickableNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.ItemNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 public interface NMSManager {
 
-    TextNMSPacketEntity newTextPacketEntity();
+    TextNMSPacketEntity newTextPacketEntity(World world);
 
-    ItemNMSPacketEntity newItemPacketEntity();
+    ItemNMSPacketEntity newItemPacketEntity(World world);
 
-    ClickableNMSPacketEntity newClickablePacketEntity();
+    ClickableNMSPacketEntity newClickablePacketEntity(World world);
 
     void injectPacketListener(Player player, PacketListener packetListener);
 
