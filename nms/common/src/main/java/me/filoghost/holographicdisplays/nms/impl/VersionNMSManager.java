@@ -20,10 +20,12 @@ import me.filoghost.holographicdisplays.nms.common.entity.ItemNMSPacketEntity;
 import me.filoghost.holographicdisplays.nms.common.entity.TextNMSPacketEntity;
 import net.minecraft.network.Connection;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
+import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.CraftWorld;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -35,8 +37,13 @@ public class VersionNMSManager implements NMSManager {
         DataWatcherKey.ENTITY_STATUS.getIndex();
     }
 
-    private EntityID newEntityID(World world) {
-        return new EntityID(() -> ((CraftWorld) world).getHandle().getNextEntityId());
+    private EntityID newEntityID(@Nullable World world) {
+        // Take the ID now, on the main thread. The hologram's world can be null when it is not
+        // loaded yet, and the lookup done by getNextEntityId() is not safe on the packet thread.
+        // The counter is shared by all worlds, so any loaded world returns a unique ID.
+        World idWorld = world != null ? world : Bukkit.getWorlds().get(0);
+        int id = ((CraftWorld) idWorld).getHandle().getNextEntityId();
+        return new EntityID(() -> id);
     }
 
     @Override
