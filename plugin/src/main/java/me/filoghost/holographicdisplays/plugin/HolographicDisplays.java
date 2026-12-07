@@ -145,6 +145,8 @@ public class HolographicDisplays extends FCommonsPlugin {
                 hologram.addLines(lines);
             } catch (InternalHologramLoadException e) {
                 errorCollector.add(e, "error while loading hologram \"" + hologramConfig.getName() + "\"");
+                // Keep it in the database file: the next save would otherwise delete it
+                configManager.keepUnloadedHologram(hologramConfig);
             }
         }
     }

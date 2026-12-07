@@ -30,9 +30,11 @@ import me.filoghost.holographicdisplays.plugin.util.FileUtils;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -43,6 +45,10 @@ public class ConfigManager extends BaseConfigManager {
     private final MappedConfigLoader<SettingsModel> mainConfigLoader;
     private final ConfigLoader databaseConfigLoader;
     private final ConfigLoader staticReplacementsConfigLoader;
+
+    // Holograms that are in the database file but could not be loaded, kept exactly as they were read
+    private final Map<String, ConfigSection> unloadedHologramSections = new LinkedHashMap<>();
+    private boolean databaseUnreadable;
 
     public ConfigManager(Path rootDataFolder) {
         super(rootDataFolder);
@@ -65,10 +71,14 @@ public class ConfigManager extends BaseConfigManager {
     }
 
     public List<InternalHologramConfig> readHologramDatabase(ErrorCollector errorCollector) {
+        unloadedHologramSections.clear();
+        databaseUnreadable = false;
+
         Config config;
         try {
             config = databaseConfigLoader.init();
         } catch (ConfigException e) {
+            databaseUnreadable = true;
             logConfigException(errorCollector, databaseConfigLoader.getFile(), e);
             return Collections.emptyList();
         }
@@ -84,7 +94,21 @@ public class ConfigManager extends BaseConfigManager {
         return hologramConfigs;
     }
 
+    /**
+     * Remembers a hologram that is in the database file but could not be loaded, so that the next save
+     * writes it back unchanged instead of dropping it.
+     */
+    public void keepUnloadedHologram(InternalHologramConfig hologramConfig) {
+        unloadedHologramSections.put(hologramConfig.getName(), hologramConfig.getSerializedConfigSection());
+    }
+
     public void saveHologramDatabase(List<InternalHologram> holograms) {
+        if (databaseUnreadable) {
+            // The file could not be read, so this save replaces all of it: keep a copy for manual recovery
+            backupUnreadableDatabase();
+            databaseUnreadable = false;
+        }
+
         Config config = new Config();
         config.setHeader(
                 "",
@@ -97,10 +121,35 @@ public class ConfigManager extends BaseConfigManager {
             config.setConfigSection(hologram.getName(), hologramConfig.getSerializedConfigSection());
         }
 
+        for (Entry<String, ConfigSection> unloadedHologram : unloadedHologramSections.entrySet()) {
+            String unloadedName = unloadedHologram.getKey();
+            boolean replaced = holograms.stream().anyMatch(hologram -> hologram.getName().equalsIgnoreCase(unloadedName));
+            if (!replaced) {
+                config.setConfigSection(unloadedName, unloadedHologram.getValue());
+            }
+        }
+
         try {
             databaseConfigLoader.save(config);
         } catch (ConfigException e) {
             Log.severe("Error while saving holograms database file \"" + formatPath(databaseConfigLoader.getFile()) + "\"", e);
+        }
+    }
+
+    private void backupUnreadableDatabase() {
+        Path databaseFile = databaseConfigLoader.getFile();
+        if (!Files.isRegularFile(databaseFile)) {
+            return;
+        }
+
+        Path backupFile = databaseFile.resolveSibling("database-unreadable-" + System.currentTimeMillis() + ".yml");
+        try {
+            Files.copy(databaseFile, backupFile, StandardCopyOption.REPLACE_EXISTING);
+            Log.warning("The holograms database file could not be read and is about to be overwritten."
+                    + " A copy of it was saved as \"" + formatPath(backupFile) + "\".");
+        } catch (IOException e) {
+            Log.severe("Could not save a copy of the unreadable holograms database file \""
+                    + formatPath(databaseFile) + "\" before overwriting it", e);
         }
     }
 
