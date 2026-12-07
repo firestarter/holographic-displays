@@ -7,6 +7,7 @@ package me.filoghost.holographicdisplays.plugin.commands.subs;
 
 import me.filoghost.fcommons.command.sub.SubCommandContext;
 import me.filoghost.fcommons.command.validation.CommandException;
+import me.filoghost.fcommons.command.validation.CommandValidate;
 import me.filoghost.holographicdisplays.plugin.commands.HologramSubCommand;
 import me.filoghost.holographicdisplays.plugin.commands.InternalHologramEditor;
 import me.filoghost.holographicdisplays.plugin.event.InternalHologramChangeEvent.ChangeType;
@@ -31,6 +32,8 @@ public class CopyCommand extends HologramSubCommand {
     public void execute(CommandSender sender, String[] args, SubCommandContext context) throws CommandException {
         InternalHologram fromHologram = hologramEditor.getExistingHologram(args[0]);
         InternalHologram toHologram = hologramEditor.getExistingHologram(args[1]);
+
+        CommandValidate.check(fromHologram != toHologram, "Cannot copy a hologram onto itself.");
 
         toHologram.setLines(fromHologram.getLines());
         hologramEditor.saveChanges(toHologram, ChangeType.EDIT_LINES);

@@ -77,8 +77,10 @@ public class InternalHologram {
 
     public void setLines(List<InternalHologramLine> lines) {
         checkNotDeleted();
+        // Copy first: the argument can be a view of this hologram's own lines
+        List<InternalHologramLine> newLines = new ArrayList<>(lines);
         this.lines.clear();
-        this.lines.addAll(lines);
+        this.lines.addAll(newLines);
         updateRendering();
     }
 

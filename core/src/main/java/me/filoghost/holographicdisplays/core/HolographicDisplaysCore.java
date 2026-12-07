@@ -52,14 +52,16 @@ public class HolographicDisplaysCore {
         apiHologramManager = new APIHologramManager(lineTrackerManager);
         v2HologramManager = new V2HologramManager(lineTrackerManager);
 
-        // Add packet listener for players currently online
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            nmsManager.injectPacketListener(player, lineClickListener);
-        }
-
         // Tasks
         TickingTask tickingTask = new TickingTask(tickClock, placeholderTracker, lineTrackerManager, lineClickListener);
         Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, tickingTask, 0, 1);
+
+        // Players already online get no join event (the plugin was loaded while the server was running),
+        // so add the packet listener and start tracking them here
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            nmsManager.injectPacketListener(player, lineClickListener);
+            tickingTask.onPlayerJoin(player);
+        }
 
         // Listeners
         Bukkit.getPluginManager().registerEvents(new PlayerListener(nmsManager, lineClickListener, tickingTask), plugin);
