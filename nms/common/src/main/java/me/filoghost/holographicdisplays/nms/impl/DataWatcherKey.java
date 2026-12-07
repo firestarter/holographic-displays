@@ -26,7 +26,9 @@ class DataWatcherKey<T> {
     static final DataWatcherKey<Boolean> CUSTOM_NAME_VISIBILITY = new DataWatcherKey<>(3, BOOLEAN_SERIALIZER);
     static final DataWatcherKey<ItemStack> ITEM_STACK = new DataWatcherKey<>(8, ITEM_STACK_SERIALIZER);
     static final DataWatcherKey<Byte> ARMOR_STAND_STATUS = new DataWatcherKey<>(15, BYTE_SERIALIZER);
-    static final DataWatcherKey<Integer> SLIME_SIZE = new DataWatcherKey<>(16, INT_SERIALIZER);
+    // Since 26.2 Slime extends AbstractCubeMob, which extends AgeableMob. AgeableMob adds
+    // the baby (16) and age locked (17) booleans, so the size moved from 16 to 18.
+    static final DataWatcherKey<Integer> SLIME_SIZE = new DataWatcherKey<>(18, INT_SERIALIZER);
 
     private final int index;
     private final EntityDataSerializer<T> serializer;
